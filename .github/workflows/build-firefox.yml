@@ -12,11 +12,15 @@ jobs:
       - uses: ./.github/actions/setup-node-env
 
       - name: Build Firefox extension
-        run: pnpm run build:firefox
+        run: |
+          : "${VITE_OTP_BUDDY_SAFARI_CLIENT_ID:?Missing Safari client ID}"
+          : "${VITE_OTP_BUDDY_WEB_CLIENT_ID:?Missing web client ID}"
+          : "${VITE_OTP_BUDDY_WEB_CLIENT_SECRET:?Missing web client secret}"
+          pnpm run build:firefox
         env:
-          VITE_OTP_BUDDY_SAFARI_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_SAFARI_CLIENT_ID }}
-          VITE_OTP_BUDDY_WEB_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_WEB_CLIENT_ID }}
-          VITE_OTP_BUDDY_WEB_CLIENT_SECRET: ${{ secrets.VITE_OTP_BUDDY_WEB_CLIENT_SECRET }}
+          VITE_OTP_BUDDY_SAFARI_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_SAFARI_CLIENT_ID || secrets.OTP_BUDDY_SAFARI_CLIENT_ID }}
+          VITE_OTP_BUDDY_WEB_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_WEB_CLIENT_ID || secrets.OTP_BUDDY_WEB_CLIENT_ID }}
+          VITE_OTP_BUDDY_WEB_CLIENT_SECRET: ${{ secrets.VITE_OTP_BUDDY_WEB_CLIENT_SECRET || secrets.OTP_BUDDY_WEB_CLIENT_SECRET }}
           VITE_EMAIL_PARSER_CONFIG_URL: ${{ secrets.VITE_EMAIL_PARSER_CONFIG_URL }}
 
       - name: Upload extension

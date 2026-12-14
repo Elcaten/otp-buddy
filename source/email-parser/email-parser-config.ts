@@ -1,5 +1,5 @@
-import validateConfig from './email-parser-config.validator.js';
 import localConfig from './email-parser-config.json';
+import validateConfig from './email-parser-config.validator.js';
 
 import type {EmailParserConfig} from './email-parser-config.types';
 
@@ -29,9 +29,7 @@ export class EmailParserConfigError extends Error {
   }
 }
 
-export async function loadEmailParserConfig(
-  options: LoadEmailParserConfigOptions = {}
-): Promise<EmailParserConfig> {
+export async function loadEmailParserConfig(options: LoadEmailParserConfigOptions = {}): Promise<EmailParserConfig> {
   const isDevelopment = options.isDevelopment ?? __DEV__;
 
   if (isDevelopment) {

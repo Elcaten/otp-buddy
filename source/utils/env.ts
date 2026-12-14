@@ -1,3 +1,21 @@
+type Key = 'user' | 'ids';
+
+type User = {name: string};
+type Ids = number[];
+
+function get(key: 'user'): User;
+function get(key: 'ids'): Ids;
+function get(key: Key): User | Ids {
+  return localStorage.getItem(key) as unknown as any;
+}
+
+const cache = {
+  get,
+};
+
+const user = cache.get('user');
+const ids = cache.get('ids');
+
 if (
   !import.meta.env.VITE_OTP_BUDDY_SAFARI_CLIENT_ID ||
   !import.meta.env.VITE_OTP_BUDDY_WEB_CLIENT_ID ||
