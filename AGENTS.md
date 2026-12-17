@@ -46,6 +46,11 @@ Copy `.env.sample` to `.env` and fill in values. Placeholder values work for uni
 
 **Note:** `.env.sample` uses non-`VITE_`-prefixed names (e.g. `OTP_BUDDY_WEB_CLIENT_ID`), but the code requires the `VITE_` prefix. Add `VITE_` when copying.
 
+
+## Definition of Done
+
+When a requested feature is complete and the relevant checks pass, commit the feature changes, push a feature branch, and open a draft GitHub PR with `gh pr create --draft`. Include a summary and the checks you ran, then return the PR URL. If a check fails or GitHub access is blocked, report the blocker. Do not merge or push directly to the base branch.
+
 ## Key Commands
 
 | Category | Task | Command |
