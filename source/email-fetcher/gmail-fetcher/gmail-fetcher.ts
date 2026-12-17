@@ -5,13 +5,15 @@ import {stringFromBase64URL} from '../../utils/base64url';
 
 const BASE_URL = 'https://gmail.googleapis.com';
 
+type MessagesResource = typeof gapi.client.gmail.users.messages;
+
 type ListMessagesParams = [
   `users.messages.list`,
-  Exclude<Parameters<gapi.client.gmail.MessagesResource['list']>[0], undefined>,
+  NonNullable<Parameters<MessagesResource['list']>[0]>,
 ];
 type GetMessageParams = [
   `users.messages.get`,
-  Exclude<Parameters<gapi.client.gmail.MessagesResource['get']>[0], undefined>,
+  NonNullable<Parameters<MessagesResource['get']>[0]>,
 ];
 type FetchParams = ListMessagesParams | GetMessageParams;
 
@@ -83,7 +85,7 @@ export class GmailEmailFetcher implements EmailFetcher {
         messageList.messages.map(async (message) =>
           this.fetch([
             'users.messages.get',
-            {userId: 'me', id: message.id, format: 'RAW'},
+            {userId: 'me', id: message.id, format: 'raw'},
           ])
         )
       );

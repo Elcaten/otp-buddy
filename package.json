@@ -10,6 +10,7 @@
     "url": "https://abhijithvijayan.in"
   },
   "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=20"
   },
@@ -19,8 +20,8 @@
     "dev:firefox": "cross-env TARGET_BROWSER=firefox vite build --config vite.config.ts --mode development --watch",
     "build:chrome": "cross-env TARGET_BROWSER=chrome vite build --config vite.config.ts",
     "build:firefox": "cross-env TARGET_BROWSER=firefox vite build --config vite.config.ts",
-    "build": "npm run build:chrome && npm run build:firefox",
-    "generate:email-parser-artifacts": "npm run generate:email-parser-types && npm run generate:email-parser-validator",
+    "build": "pnpm run build:chrome && pnpm run build:firefox",
+    "generate:email-parser-artifacts": "pnpm run generate:email-parser-types && pnpm run generate:email-parser-validator",
     "generate:email-parser-types": "json2ts --input source/email-parser/email-parser-config.schema.json --output source/email-parser/email-parser-config.types.ts --unreachableDefinitions --bannerComment \"/* Generated from email-parser-config.schema.json. Do not edit by hand. */\"",
     "generate:email-parser-validator": "node scripts/generate-email-parser-validator.mjs",
     "lint": "eslint .",
@@ -56,7 +57,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "~6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/gapi.client.gmail-v1": "^0.0.4",
     "@types/node": "^26.1.1",

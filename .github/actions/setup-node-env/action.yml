@@ -1,13 +1,15 @@
 name: Setup Node Environment
-description: Setup Node 20 and install dependencies
+description: Set up Node and pnpm, then install locked dependencies
 
 runs:
   using: composite
   steps:
+    - uses: pnpm/action-setup@v4
+
     - uses: actions/setup-node@v4
       with:
-        node-version: '20'
-        cache: 'npm'
+        node-version-file: '.nvmrc'
+        cache: 'pnpm'
 
-    - run: npm ci
+    - run: pnpm install --frozen-lockfile
       shell: bash

@@ -58,9 +58,15 @@ Open OTP Buddy options from the extension menu and set up the provider.
 
 #### 1) Install dependencies
 
+Use the Node version in `.nvmrc` and [install the pnpm version](https://pnpm.io/10.x/installation) pinned in `package.json`.
+If you're migrating an existing checkout, remove its old npm-generated `node_modules` once before installing.
+
 ```bash
-npm install
+pnpm install --frozen-lockfile
 ```
+
+In Delta, run the install in each isolated worktree that needs to build or test.
+pnpm reuses its package store on the same machine while keeping each worktree's dependency layout separate. Don't link `node_modules` between worktrees.
 
 #### 2) Create `.env`
 
@@ -74,8 +80,8 @@ Builds require these variables:
 #### 4) Launch dev server
 
 ```bash
-npm run dev:chrome
-npm run dev:firefox
+pnpm run dev:chrome
+pnpm run dev:firefox
 ```
 
 #### 5) Load unpacked build locally
