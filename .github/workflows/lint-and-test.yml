@@ -14,5 +14,5 @@ jobs:
 
       - uses: ./.github/actions/setup-node-env
 
-      - run: npm run lint
-      - run: npm run test
+      - run: pnpm run lint
+      - run: pnpm run test

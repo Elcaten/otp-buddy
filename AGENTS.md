@@ -50,25 +50,26 @@ Copy `.env.sample` to `.env` and fill in values. Placeholder values work for uni
 
 | Category | Task | Command |
 |---|---|---|
-| **Dev** | Dev build (Chrome, watch mode) | `npm run dev:chrome` |
-| | Dev build (Firefox, watch mode) | `npm run dev:firefox` |
-| **Build** | Production build (Chrome) | `npm run build:chrome` |
-| | Production build (Firefox) | `npm run build:firefox` |
-| | Production build (both) | `npm run build` |
-| | Package Safari from Chrome build | `npm run init:safari` |
-| **Lint** | Lint | `npm run lint` |
-| | Lint + auto-fix | `npm run lint:fix` |
-| **Test** | Unit tests (single run) | `npm run test` |
-| | Unit tests (watch mode) | `npm run test:watch` |
-| | Unit tests + coverage | `npm run test:coverage` |
-| | E2E tests (Chromium) | `npm run test:e2e:chromium` |
-| | E2E tests (Chromium, UI mode) | `npm run test:e2e:ui:chromium` |
+| **Setup** | Install locked dependencies | `pnpm install --frozen-lockfile` |
+| **Dev** | Dev build (Chrome, watch mode) | `pnpm run dev:chrome` |
+| | Dev build (Firefox, watch mode) | `pnpm run dev:firefox` |
+| **Build** | Production build (Chrome) | `pnpm run build:chrome` |
+| | Production build (Firefox) | `pnpm run build:firefox` |
+| | Production build (both) | `pnpm run build` |
+| | Package Safari from Chrome build | `pnpm run init:safari` |
+| **Lint** | Lint | `pnpm run lint` |
+| | Lint + auto-fix | `pnpm run lint:fix` |
+| **Test** | Unit tests (single run) | `pnpm run test` |
+| | Unit tests (watch mode) | `pnpm run test:watch` |
+| | Unit tests + coverage | `pnpm run test:coverage` |
+| | E2E tests (Chromium) | `pnpm run test:e2e:chromium` |
+| | E2E tests (Chromium, UI mode) | `pnpm run test:e2e:ui:chromium` |
 
 ## Testing
 
 **Unit tests (Vitest):** Colocated as `*.spec.ts` / `*.spec.tsx` next to source files. Uses jsdom environment. `source/test-setup.ts` mocks `webextension-polyfill` and imports `@testing-library/jest-dom`. Email parser has dedicated JSON fixtures in `source/email-parser/__test__/`.
 
-**E2E tests (Playwright):** Live in `e2e/chromium/`. Require a built extension at `extension/chrome/` — run `npm run build:chrome` first. Custom fixtures in `e2e/chromium/fixtures.ts` launch Chromium with the extension loaded via `--load-extension`.
+**E2E tests (Playwright):** Live in `e2e/chromium/`. Require a built extension at `extension/chrome/` — run `pnpm run build:chrome` first. Custom fixtures in `e2e/chromium/fixtures.ts` launch Chromium with the extension loaded via `--load-extension`.
 
 ## CI Pipeline
 
@@ -83,9 +84,10 @@ Copy `.env.sample` to `.env` and fill in values. Placeholder values work for uni
 ## Gotchas
 
 - **Node version**: `.nvmrc` specifies v20.19.2; `package.json` requires `>=20`.
+- **Package manager**: Use the pnpm version pinned in `package.json`. Install per worktree as needed; share the pnpm store, not `node_modules`.
 - **Google Chrome vs Chromium**: `--load-extension` and `--disable-extensions-except` CLI flags only work with Playwright's Chromium, not the system-installed Google Chrome.
-- **E2E tests** require a built extension at `extension/chrome/`. Run `npm run build:chrome` first.
-- **Playwright browsers** must be installed separately: `npx playwright install chromium`.
+- **E2E tests** require a built extension at `extension/chrome/`. Run `pnpm run build:chrome` first.
+- **Playwright browsers** must be installed separately: `pnpm exec playwright install chromium`.
 - **`dev:chrome` / `dev:firefox`** run in watch mode and never exit — use for iterative development, not CI.
 - **`.env.sample` prefix mismatch**: The sample file omits the `VITE_` prefix. The code requires it.
 - **Safari build is currently broken** — see `docs/todo.md`. The DMG downloads but the app does not function.

@@ -60,7 +60,7 @@ describe('GmailEmailFetcher', () => {
       const secondCall = mockFetch.mock.calls[1];
       const url = secondCall[0] as string;
       expect(url).toContain('/gmail/v1/users/me/messages/msg-abc-123');
-      expect(url).toContain('format=RAW');
+      expect(new URL(url).searchParams.get('format')).toBe('raw');
     });
 
     test('includes Authorization bearer token header', async () => {

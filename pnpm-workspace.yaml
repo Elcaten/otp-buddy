@@ -1,0 +1,6 @@
+# Preserve the native dependency setup that npm ran during install.
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - fsevents
+  - unrs-resolver

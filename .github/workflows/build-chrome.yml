@@ -12,7 +12,7 @@ jobs:
       - uses: ./.github/actions/setup-node-env
 
       - name: Build Chrome extension
-        run: npm run build:chrome
+        run: pnpm run build:chrome
         env:
           VITE_OTP_BUDDY_SAFARI_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_SAFARI_CLIENT_ID }}
           VITE_OTP_BUDDY_WEB_CLIENT_ID: ${{ secrets.VITE_OTP_BUDDY_WEB_CLIENT_ID }}

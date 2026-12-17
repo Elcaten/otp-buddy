@@ -18,7 +18,7 @@ jobs:
           path: extension/chrome
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run E2E tests
-        run: npm run test:e2e:chromium
+        run: pnpm run test:e2e:chromium
