@@ -1,7 +1,7 @@
-import * as R from 'runtypes';
-import {Email, EmailFetcher} from '../../types/email';
 import * as PostalMime from 'postal-mime';
-import {stringFromBase64URL} from '../../utils/base64url';
+import * as R from 'runtypes';
+import { Email, EmailFetcher } from '../../types/email';
+import { stringFromBase64URL } from '../../utils/base64url';
 
 const BASE_URL = 'https://gmail.googleapis.com';
 
@@ -98,13 +98,20 @@ export class GmailEmailFetcher implements EmailFetcher {
           }).check(_message);
 
           const parsed = await PostalMime.default.parse(
-            stringFromBase64URL(message.raw)
+            new TextEncoder().encode(stringFromBase64URL(message.raw)).buffer
           );
 
           return {
             id: message.id,
             subject: parsed.subject,
-            from: parsed.from ? [parsed.from] : undefined,
+            from: parsed.from
+              ? (parsed.from.group ?? [parsed.from]).map(({name, address}) => {
+                  return {
+                    name,
+                    email: address,
+                  };
+                })
+              : undefined,
             content: parsed.html,
           };
         })
