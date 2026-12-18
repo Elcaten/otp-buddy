@@ -88,7 +88,29 @@
         }
       ]
     },
-
+    {
+      "name": "Vas3k Club",
+      "matchers": [
+        {
+          "field": "subject",
+          "op": "endsWith",
+          "value": "— ваш код для входа"
+        },
+        {
+          "field": "body",
+          "op": "contains",
+          "value": "https://vas3k.club/auth/email/code/?"
+        }
+      ],
+      "extractors": [
+        {
+          "source": "subject",
+          "method": "regex",
+          "pattern": "^(?:Fwd:\\s*)?([A-Z0-9]{6})\\s+— ваш код для входа$",
+          "captureGroup": 1
+        }
+      ]
+    },
     {
       "name": "Fallback",
       "matchers": [
