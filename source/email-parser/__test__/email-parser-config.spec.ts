@@ -128,3 +128,25 @@ describe('Vas3k Club', () => {
     expect(parser.tryParse(email)).toEqual({success: false, error: 'not-found'});
   });
 });
+
+describe('Fallback', () => {
+  const email = {id: '1', from: [{email: 'test@example.com'}], subject: 'Code 123456'};
+  const url = 'https://example.com/confirm';
+
+  test.each([
+    'Verify Email',
+    '  <span>vERIFY</span>  <span>EMAIL</span> address',
+    '<span>Verify</span><span>Email</span>',
+  ])(
+    'extracts the link before the subject code for %s',
+    (label) => {
+      const content = `<a href="${url}">${label}</a>`;
+      expect(parser.tryParse({...email, content})).toEqual({success: true, result: url});
+    },
+  );
+
+  test('keeps the subject code for unrelated links', () => {
+    const content = `<a href="${url}">How to verify email</a>`;
+    expect(parser.tryParse({...email, content})).toEqual({success: true, result: '123456'});
+  });
+});
