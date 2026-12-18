@@ -1,13 +1,9 @@
 name: Dependabot auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main, master]
     types: [opened, reopened, synchronize, ready_for_review]
-
-permissions:
-  contents: write
-  pull-requests: write
 
 jobs:
   auto-merge:
@@ -16,7 +12,10 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    # This privileged workflow must never check out or execute pull request code.
+    permissions:
+      contents: write
+      pull-requests: write
+    # Keep this write-enabled job limited to PR metadata; never run PR code here.
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_URL: ${{ github.event.pull_request.html_url }}
