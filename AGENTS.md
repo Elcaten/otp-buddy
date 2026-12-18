@@ -49,7 +49,7 @@ Copy `.env.sample` to `.env` and fill in values. Placeholder values work for uni
 
 ## Definition of Done
 
-When a requested feature is complete and the relevant checks pass, commit the feature changes, push a feature branch, and open a draft GitHub PR with `gh pr create --draft`. Include a summary and the checks you ran, then return the PR URL. If a check fails or GitHub access is blocked, report the blocker. Do not merge or push directly to the base branch.
+When a requested feature is complete and the relevant checks pass, commit the feature changes, push a feature branch, and open a GitHub PR ready for review with `gh pr create`. Include a summary and the checks you ran, then return the PR URL. If a check fails or GitHub access is blocked, report the blocker. Do not merge or push directly to the base branch.
 
 ## Key Commands
 
