@@ -83,10 +83,8 @@ When a requested feature is complete and the relevant checks pass, commit the fe
 1. **lint-and-test** — ESLint + Vitest
 2. **build-chrome** / **build-firefox** — production builds (after lint-and-test passes)
 3. **e2e-chromium** — Playwright E2E after the Chrome build, only on version tags (`v*`)
-4. **sign-firefox** — only on version tags (`v*`), after the Firefox build
-5. **release** — only on version tags, after Chrome, Firefox signing and Chromium E2E pass
-
-Safari packaging is paused pending CI signing support. `build-safari.yml` is currently unused.
+4. **build-safari-unsigned** — only on version tags (`v*`)
+5. **release** — only on version tags, after the builds and Chromium E2E pass
 
 ## Gotchas
 
