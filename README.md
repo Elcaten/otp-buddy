@@ -32,13 +32,7 @@ browser.
 
 #### Safari (macOS)
 
-1. Open the DMG file and drag **OTPBuddy.app** into `/Applications`.
-2. Remove the quarantine attribute (macOS blocks unsigned/ad-hoc downloads):
-   ```bash
-   xattr -cr /Applications/OTPBuddy.app
-   ```
-3. Open **OTPBuddy.app** and click **Quit and Open Safari Extension Settings**.
-4. Enable the OTP Buddy extension in Safari settings.
+Safari builds are temporarily paused. New releases include only Chrome and Firefox packages.
 
 ### 3) Configure provider in extension options
 
