@@ -1,20 +1,7 @@
 import {describe, test, expect, vi, beforeEach} from 'vitest';
 
 import {GmailEmailFetcher} from './gmail-fetcher';
-import * as PostalMime from 'postal-mime';
-
-vi.mock('postal-mime', () => {
-  return {
-    default: {
-      parse: vi.fn().mockResolvedValue({
-        subject: 'Test Subject',
-        from: {email: 'sender@example.com', name: 'Sender'},
-        html: '<p>email body</p>',
-      }),
-    },
-  };
-});
-
+import {stringToBase64URL} from '../../utils/base64url';
 const BASE_URL = 'https://gmail.googleapis.com';
 
 describe('GmailEmailFetcher', () => {
@@ -34,7 +21,7 @@ describe('GmailEmailFetcher', () => {
       await fetcher.fetchRecentEmails();
 
       const firstCall = mockFetch.mock.calls[0];
-      const url = firstCall[0] as string;
+      const url = firstCall[0];
       expect(url).toContain(`${BASE_URL}/gmail/v1/users/me/messages`);
       expect(url).toContain('maxResults=5');
     });
@@ -50,7 +37,7 @@ describe('GmailEmailFetcher', () => {
         .mockResolvedValueOnce({
           json: vi.fn().mockResolvedValue({
             id: 'msg-abc-123',
-            raw: btoa('raw email content'),
+            raw: stringToBase64URL('raw email content'),
           }),
         });
       vi.stubGlobal('fetch', mockFetch);
@@ -58,7 +45,7 @@ describe('GmailEmailFetcher', () => {
       await fetcher.fetchRecentEmails();
 
       const secondCall = mockFetch.mock.calls[1];
-      const url = secondCall[0] as string;
+      const url = secondCall[0];
       expect(url).toContain('/gmail/v1/users/me/messages/msg-abc-123');
       expect(new URL(url).searchParams.get('format')).toBe('raw');
     });
@@ -80,14 +67,7 @@ describe('GmailEmailFetcher', () => {
 
   describe('fetchRecentEmails', () => {
     test('returns normalized Email[] from API response', async () => {
-      const rawContent = btoa('raw email content');
-      vi.mocked(PostalMime.default.parse).mockResolvedValue({
-        subject: 'Your OTP Code',
-        from: {email: 'noreply@example.com', name: 'Example'},
-        html: '<p>123456</p>',
-        headers: [],
-        attachments: [],
-      } as any);
+      const rawContent = stringToBase64URL('From: Example <noreply@example.com>\r\nSubject: Your OTP Code\r\nContent-Type: text/html\r\n\r\n<p>123456</p>');
 
       const mockFetch = vi
         .fn()
@@ -106,8 +86,21 @@ describe('GmailEmailFetcher', () => {
         id: 'msg-1',
         subject: 'Your OTP Code',
         from: [{email: 'noreply@example.com', name: 'Example'}],
-        content: '<p>123456</p>',
+        content: '<p>123456</p>\n',
       });
+    });
+
+    test('maps members of a sender group', async () => {
+      const rawContent = stringToBase64URL('From: Team: Alice <alice@example.com>, Bob <bob@example.com>;\r\n\r\nBody');
+      vi.stubGlobal('fetch', vi.fn()
+        .mockResolvedValueOnce({json: vi.fn().mockResolvedValue({messages: [{id: 'group'}]})})
+        .mockResolvedValueOnce({json: vi.fn().mockResolvedValue({id: 'group', raw: rawContent})}));
+
+      const emails = await fetcher.fetchRecentEmails();
+      expect(emails[0]?.from).toEqual([
+        {name: 'Alice', email: 'alice@example.com'},
+        {name: 'Bob', email: 'bob@example.com'},
+      ]);
     });
 
     test('returns empty array when message list has no messages key', async () => {
@@ -131,14 +124,7 @@ describe('GmailEmailFetcher', () => {
     });
 
     test('handles message with no from field', async () => {
-      const rawContent = btoa('raw content');
-      vi.mocked(PostalMime.default.parse).mockResolvedValue({
-        subject: 'No From',
-        from: undefined,
-        html: '<p>body</p>',
-        headers: [],
-        attachments: [],
-      } as any);
+      const rawContent = stringToBase64URL('Subject: No From\r\nContent-Type: text/html\r\n\r\n<p>body</p>');
 
       const mockFetch = vi
         .fn()
@@ -151,7 +137,7 @@ describe('GmailEmailFetcher', () => {
       vi.stubGlobal('fetch', mockFetch);
 
       const emails = await fetcher.fetchRecentEmails();
-      expect(emails[0]!.from).toBeUndefined();
+      expect(emails[0]?.from).toBeUndefined();
     });
   });
 });
