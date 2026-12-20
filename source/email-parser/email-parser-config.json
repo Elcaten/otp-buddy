@@ -133,6 +133,11 @@
           "expression": "//a[starts-with(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ \u00a0', 'abcdefghijklmnopqrstuvwxyz'), 'verifyemail')]/@href"
         },
         {
+          "source": "body",
+          "method": "xpath",
+          "expression": "//a[starts-with(translate(normalize-space(translate(., '\u00a0', ' ')), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'confirm')][translate(substring(normalize-space(translate(., '\u00a0', ' ')), string-length(normalize-space(translate(., '\u00a0', ' '))) - 4), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz') = 'email']/@href"
+        },
+        {
           "source": "subject",
           "method": "regex",
           "pattern": "\\d{4,8}"
